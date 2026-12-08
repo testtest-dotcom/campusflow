@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13a39e">
+  <meta name="description" content="CampusFlow — планировщик учебных задач">
+  <title>CampusFlow — учебные задачи</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Основная навигация">
+    <a class="brand" href="#overview" data-nav="overview"><img src="images/logo.svg" alt="" width="36" height="36"><span>campusflow</span></a>
+    <p class="sidebar-label">РАБОЧЕЕ ПРОСТРАНСТВО</p>
+    <nav class="side-nav" aria-label="Разделы приложения">
+      <a href="#overview" data-nav="overview" class="nav-link active"><span class="nav-symbol">▦</span>Обзор</a>
+      <a href="#tasks" data-nav="tasks" class="nav-link"><span class="nav-symbol">▤</span>Мои задачи</a>
+      <a href="#schedule" data-nav="schedule" class="nav-link"><span class="nav-symbol">▦</span>Расписание</a>
+      <a href="#completed" data-nav="completed" class="nav-link"><span class="nav-symbol">✓</span>Выполненные</a>
+      <a href="#settings" data-nav="settings" class="nav-link"><span class="nav-symbol">⚙</span>Настройки</a>
+    </nav>
+    <div class="profile"><span class="avatar">А</span><div><strong>Студент</strong><small>Личный кабинет</small></div></div>
+  </aside>
+  <div class="app-main">
+    <header class="mobile-header">
+      <button class="icon-button menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
+      <span class="mobile-heading" id="mobileHeading">CampusFlow</span>
+      <span class="avatar">А</span>
+    </header>
+    <main id="mainContent">
+      <div id="networkError" class="network-error" role="alert" hidden><span id="networkMessage"></span><button type="button" id="retryLoad" class="btn btn-outline">Повторить</button></div>
+      <div id="networkLoader" class="network-loader" role="status" hidden><span class="spinner" aria-hidden="true"></span> Загрузка данных…</div>
+      <section class="page" id="overview" aria-labelledby="overviewTitle">
+        <div class="page-heading"><div><h1 id="overviewTitle">Доброе утро! 👋</h1><p>Ваш учебный день под контролем</p></div><button class="btn btn-primary desktop-add" data-open-form>+ Добавить задачу</button></div>
+        <div class="stats-grid"><article class="stat-card"><span class="stat-icon blue">◉</span><div><strong id="totalCount">0</strong><span>Всего задач</span></div></article><article class="stat-card"><span class="stat-icon green">◉</span><div><strong id="activeCount">0</strong><span>В работе</span></div></article><article class="stat-card"><span class="stat-icon orange">◉</span><div><strong id="doneCount">0</strong><span>Выполнено</span></div></article></div>
+        <div class="overview-grid"><section class="content-section"><div class="section-heading"><h2>Ближайшие задачи</h2><button class="link-button" data-go="tasks">Смотреть все</button></div><div id="upcomingList" class="task-list"></div></section><section class="calendar-panel"><h2 id="calendarTitle">Календарь</h2><div id="calendar" class="calendar" aria-label="Календарь текущего месяца"></div></section></div>
+      </section>
+      <section class="page" id="tasks" aria-labelledby="tasksTitle" hidden>
+        <div class="page-heading"><div><h1 id="tasksTitle">Мои задачи</h1><p>Все задания в одном месте</p></div><button class="btn btn-primary desktop-add" data-open-form>+ Добавить задачу</button></div>
+        <div class="toolbar"><label class="sr-only" for="taskSearch">Поиск задач</label><input id="taskSearch" type="search" placeholder="⌕ Поиск задачи или дисциплины..."></div>
+        <div class="section-heading"><h2>Задачи</h2><span id="taskCountHint" class="muted"></span></div><div id="allTaskList" class="task-list"></div>
+      </section>
+      <section class="page" id="schedule" aria-labelledby="scheduleTitle" hidden><div class="page-heading"><div><h1 id="scheduleTitle">Расписание</h1><p>План учебных дел по датам</p></div></div><div class="panel"><h2>Предстоящие задания</h2><div class="task-list" id="scheduleList"></div></div></section>
+      <section class="page" id="completed" aria-labelledby="completedTitle" hidden><div class="page-heading"><div><h1 id="completedTitle">Выполненные задачи</h1><p>История вашего прогресса</p></div><button class="btn btn-primary desktop-add" data-open-form>+ Добавить задачу</button></div><div class="toolbar"><label class="sr-only" for="doneSearch">Поиск выполненных задач</label><input id="doneSearch" type="search" placeholder="⌕ Поиск задачи или дисциплины..."></div><div class="section-heading"><h2>Выполненные</h2></div><div id="completedList" class="task-list"></div></section>
+      <section class="page" id="settings" aria-labelledby="settingsTitle" hidden><div class="page-heading"><div><h1 id="settingsTitle">Настройки</h1><p>Управление данными CampusFlow</p></div></div><div class="panel settings-panel"><h2>Ваши задачи</h2><p>Задачи сохраняются в базе данных через REST API.</p><button class="btn btn-outline" id="resetDemo">Обновить данные с сервера</button><p class="hint">Загрузить актуальный список задач из базы данных.</p></div></section>
+    </main>
+    <button class="mobile-fab" id="fab" aria-label="Добавить задачу" data-open-form>+</button>
+    <nav class="bottom-nav" aria-label="Мобильная навигация"><a href="#overview" data-nav="overview"><span>⌂</span>Главная</a><a href="#tasks" data-nav="tasks"><span>▤</span>Задачи</a><a href="#completed" data-nav="completed"><span>✓</span>Готово</a></nav>
+  </div>
+</div>
+<div class="overlay" id="drawerOverlay" hidden></div>
+<aside class="mobile-drawer" id="mobileDrawer" aria-label="Мобильное меню" aria-hidden="true" inert>
+  <div class="drawer-head"><span class="drawer-brand"><img src="images/logo.svg" width="30" height="30" alt=""> CampusFlow</span><button class="icon-button" id="closeDrawer" aria-label="Закрыть меню">×</button></div>
+  <nav class="drawer-nav"><a href="#overview" data-nav="overview">⌂ <span>Обзор</span></a><a href="#tasks" data-nav="tasks">▤ <span>Мои задачи</span></a><a href="#schedule" data-nav="schedule">▦ <span>Расписание</span></a><a href="#completed" data-nav="completed">✓ <span>Выполненные</span></a><a href="#settings" data-nav="settings">⚙ <span>Настройки</span></a></nav>
+</aside>
+<dialog id="taskDialog" class="task-dialog" aria-labelledby="dialogTitle">
+  <form id="taskForm" novalidate>
+    <div class="dialog-heading"><div><h2 id="dialogTitle">Новая задача</h2><p>Добавьте информацию об учебном задании</p></div><button type="button" class="icon-button" id="closeDialog" aria-label="Закрыть форму">×</button></div>
+    <label for="taskName">Название задачи <span aria-hidden="true">*</span></label><input id="taskName" name="name" maxlength="100" placeholder="Например, подготовить доклад" required><small class="field-error" id="nameError"></small>
+    <label for="taskSubject">Дисциплина <span aria-hidden="true">*</span></label><input id="taskSubject" name="subject" maxlength="80" placeholder="Например, веб-разработка" required><small class="field-error" id="subjectError"></small>
+    <label for="taskDate">Дата выполнения <span aria-hidden="true">*</span></label><input type="date" id="taskDate" name="date" required><small class="field-error" id="dateError"></small>
+    <label for="taskPriority">Приоритет</label><select id="taskPriority" name="priority"><option value="plan">Средний</option><option value="urgent">Срочный</option><option value="progress">В работе</option></select>
+    <div class="dialog-actions"><button type="submit" class="btn btn-primary">Сохранить задачу</button><button type="button" class="btn btn-outline" id="cancelDialog">Отмена</button></div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<footer class="sr-only">CampusFlow — учебный планировщик задач</footer>
+</body>
+</html>
